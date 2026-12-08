@@ -870,6 +870,462 @@
         line-height: 1.7;
       }
 
+      .telemetry {
+        padding: 48px 0 94px;
+        background: #141512;
+      }
+
+      .telemetry-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 19px;
+      }
+
+      .telemetry-head strong {
+        font-family: var(--display);
+        font-size: 13px;
+      }
+
+      .telemetry-head span {
+        color: #85877e;
+        font-size: 10px;
+      }
+
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+
+      .metric-card {
+        min-height: 145px;
+        padding: 19px;
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        background: linear-gradient(145deg, #20211c, #191a17);
+      }
+
+      .metric-card small,
+      .metric-card strong,
+      .metric-card span {
+        display: block;
+      }
+
+      .metric-card small {
+        color: #999b91;
+        font-size: 10px;
+      }
+
+      .metric-card strong {
+        margin: 16px 0 6px;
+        color: var(--lime);
+        font-family: var(--display);
+        font-size: clamp(24px, 3vw, 35px);
+        letter-spacing: -1.7px;
+      }
+
+      .metric-card span {
+        color: #777a70;
+        font-size: 9px;
+      }
+
+      .copilot {
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 82% 50%, rgb(255 128 89 / 8%), transparent 32%),
+          #1b1c18;
+      }
+
+      .copilot-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        align-items: center;
+        gap: 65px;
+      }
+
+      .copilot-copy h2,
+      .architecture h2,
+      .enterprise h2,
+      .pricing h2,
+      .roadmap h2,
+      .faq h2 {
+        margin: 15px 0;
+        font-family: var(--display);
+        font-size: clamp(38px, 5vw, 59px);
+        font-weight: 500;
+        letter-spacing: -3.4px;
+        line-height: 1.03;
+      }
+
+      .copilot-copy p,
+      .architecture .section-head p,
+      .pricing .section-head p,
+      .roadmap .section-head p,
+      .faq .section-head p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.75;
+      }
+
+      .model-tag {
+        display: inline-flex;
+        margin-top: 16px;
+        padding: 8px 11px;
+        border: 1px solid rgb(255 128 89 / 24%);
+        border-radius: 99px;
+        color: #ff9a79;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .chat-window {
+        padding: 17px;
+        border: 1px solid rgb(255 255 255 / 12%);
+        border-radius: 20px;
+        background: rgb(16 17 15 / 75%);
+        box-shadow: 0 26px 65px rgb(0 0 0 / 24%);
+      }
+
+      .chat-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--line);
+        color: #a7a99f;
+        font-size: 10px;
+      }
+
+      .chat-top strong {
+        color: var(--paper);
+      }
+
+      .chat-line {
+        max-width: 86%;
+        margin-top: 13px;
+        padding: 12px 13px;
+        border: 1px solid rgb(255 255 255 / 8%);
+        border-radius: 13px 13px 13px 3px;
+        background: #22231f;
+        color: #d3d4ca;
+        font-size: 11px;
+        line-height: 1.65;
+      }
+
+      .chat-line.user {
+        margin-left: auto;
+        border-color: rgb(215 255 112 / 14%);
+        border-radius: 13px 13px 3px 13px;
+        background: rgb(215 255 112 / 7%);
+      }
+
+      .chat-line b {
+        color: var(--lime);
+      }
+
+      .chat-prompt {
+        margin-top: 17px;
+        padding: 12px 14px;
+        border: 1px solid rgb(255 255 255 / 10%);
+        border-radius: 12px;
+        color: #777a70;
+        font-size: 10px;
+      }
+
+      .architecture {
+        background: var(--ink);
+      }
+
+      .pipeline {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-top: 40px;
+      }
+
+      .pipeline-step {
+        position: relative;
+        min-height: 185px;
+        padding: 19px;
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        background: #1b1c18;
+      }
+
+      .pipeline-step:not(:last-child)::after {
+        position: absolute;
+        z-index: 1;
+        top: 50%;
+        right: -14px;
+        color: var(--lime);
+        content: "→";
+        font-size: 17px;
+        transform: translateY(-50%);
+      }
+
+      .pipeline-step small {
+        color: var(--lime);
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+
+      .pipeline-step strong {
+        display: block;
+        margin: 26px 0 8px;
+        font-family: var(--display);
+        font-size: 14px;
+      }
+
+      .pipeline-step p {
+        margin: 0;
+        color: #999b91;
+        font-size: 10px;
+        line-height: 1.65;
+      }
+
+      .architecture-note {
+        margin-top: 14px;
+        color: #777a70;
+        font-size: 10px;
+      }
+
+      .enterprise {
+        background: var(--paper);
+        color: var(--ink);
+      }
+
+      .enterprise .eyebrow {
+        color: #69743e;
+      }
+
+      .enterprise .eyebrow::before {
+        background: #87a73b;
+        box-shadow: 0 0 13px rgb(135 167 59 / 50%);
+      }
+
+      .enterprise-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .enterprise h2 {
+        max-width: 570px;
+      }
+
+      .enterprise-copy {
+        max-width: 490px;
+        color: #696b62;
+        font-size: 14px;
+        line-height: 1.75;
+      }
+
+      .trust-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 20px;
+      }
+
+      .trust-chips span {
+        padding: 9px 11px;
+        border: 1px solid rgb(16 17 15 / 13%);
+        border-radius: 99px;
+        color: #3e4038;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .testimonial {
+        padding: 26px;
+        border: 1px solid rgb(16 17 15 / 10%);
+        border-radius: 20px;
+        background: #e9e7dc;
+      }
+
+      .testimonial blockquote {
+        margin: 0 0 20px;
+        font-family: var(--display);
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.8px;
+        line-height: 1.3;
+      }
+
+      .testimonial cite {
+        color: #696b62;
+        font-size: 10px;
+        font-style: normal;
+      }
+
+      .testimonial cite strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--ink);
+        font-size: 11px;
+      }
+
+      .pricing {
+        background: #141512;
+      }
+
+      .pricing .section-head,
+      .roadmap .section-head,
+      .faq .section-head {
+        max-width: 720px;
+      }
+
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 13px;
+      }
+
+      .price-card {
+        position: relative;
+        min-height: 310px;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 19px;
+        background: #1d1e19;
+      }
+
+      .price-card.featured {
+        border-color: rgb(215 255 112 / 45%);
+        background: linear-gradient(150deg, #2a2d21, #1d1e19 72%);
+      }
+
+      .price-card small {
+        color: #a0a297;
+        font-size: 10px;
+      }
+
+      .price-card h3 {
+        margin: 15px 0 7px;
+        font-family: var(--display);
+        font-size: 21px;
+      }
+
+      .price {
+        display: block;
+        margin: 16px 0;
+        color: var(--lime);
+        font-family: var(--display);
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: -2px;
+      }
+
+      .price-card p,
+      .price-card li {
+        color: #a4a69c;
+        font-size: 11px;
+        line-height: 1.7;
+      }
+
+      .price-card ul {
+        margin: 18px 0 0;
+        padding-left: 17px;
+      }
+
+      .price-card li + li {
+        margin-top: 6px;
+      }
+
+      .price-cta {
+        display: inline-flex;
+        margin-top: 15px;
+        color: var(--lime);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .roadmap {
+        background: #1b1c18;
+      }
+
+      .roadmap-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 13px;
+      }
+
+      .roadmap-card {
+        min-height: 193px;
+        padding: 21px;
+        border-top: 1px solid rgb(215 255 112 / 42%);
+        border-radius: 0 0 16px 16px;
+        background: rgb(255 255 255 / 3%);
+      }
+
+      .roadmap-card small {
+        color: var(--lime);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+
+      .roadmap-card h3 {
+        margin: 22px 0 8px;
+        font-family: var(--display);
+        font-size: 16px;
+      }
+
+      .roadmap-card p {
+        margin: 0;
+        color: #999b91;
+        font-size: 11px;
+        line-height: 1.65;
+      }
+
+      .faq {
+        background: var(--ink);
+      }
+
+      .faq-list {
+        max-width: 800px;
+        border-top: 1px solid var(--line);
+      }
+
+      .faq-list details {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .faq-list summary {
+        padding: 18px 0;
+        cursor: pointer;
+        font-family: var(--display);
+        font-size: 15px;
+        font-weight: 600;
+        list-style: none;
+      }
+
+      .faq-list summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-list summary::after {
+        float: right;
+        color: var(--lime);
+        content: "+";
+        font-size: 20px;
+      }
+
+      .faq-list details[open] summary::after {
+        content: "−";
+      }
+
+      .faq-list details p {
+        max-width: 670px;
+        margin: -4px 0 18px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+      }
+
       .manifesto {
         padding: 99px 0;
         background: var(--lime);
@@ -975,6 +1431,28 @@
           max-width: 680px;
         }
 
+        .copilot-grid,
+        .enterprise-grid {
+          grid-template-columns: 1fr;
+          gap: 34px;
+        }
+
+        .metric-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .pipeline {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .pipeline-step:nth-child(2)::after {
+          display: none;
+        }
+
+        .pricing-grid {
+          grid-template-columns: 1fr;
+        }
+
         .node-c {
           left: calc(50% - 325px);
         }
@@ -1056,9 +1534,74 @@
         }
 
         .problem-grid,
-        .steps {
+        .steps,
+        .roadmap-grid {
           grid-template-columns: 1fr;
           gap: 11px;
+        }
+
+        .pipeline {
+          grid-template-columns: 1fr;
+        }
+
+        .pipeline-step {
+          min-height: 145px;
+        }
+
+        .pipeline-step::after,
+        .pipeline-step:nth-child(2)::after {
+          display: none;
+        }
+
+        .pipeline-step strong {
+          margin-top: 17px;
+        }
+
+        .telemetry {
+          padding: 38px 0 66px;
+        }
+
+        .telemetry-head {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 7px;
+        }
+
+        .metric-card {
+          min-height: 125px;
+          padding: 15px;
+        }
+
+        .metric-card strong {
+          font-size: 26px;
+        }
+
+        .copilot-grid {
+          gap: 25px;
+        }
+
+        .chat-window {
+          padding: 13px;
+        }
+
+        .enterprise-grid {
+          gap: 25px;
+        }
+
+        .testimonial {
+          padding: 21px;
+        }
+
+        .price-card {
+          min-height: auto;
+        }
+
+        .roadmap-card {
+          min-height: auto;
+        }
+
+        .faq-list summary {
+          font-size: 13px;
         }
 
         .feature-card {
@@ -1191,6 +1734,8 @@
         <div class="nav-links">
           <a href="#warum">Warum wir</a>
           <a href="#integrationen">Integrationen</a>
+          <a href="#plattform">Plattform</a>
+          <a href="#preise">Preise</a>
           <a class="nav-cta" href="#vergleichen">Döner finden <span aria-hidden="true">↗</span></a>
         </div>
       </nav>
@@ -1266,6 +1811,37 @@
         </div>
       </div>
 
+      <section class="telemetry" aria-label="Satirische Döner-Kennzahlen">
+        <div class="wrap reveal">
+          <div class="telemetry-head">
+            <strong>REAL-TIME FLADEN OBSERVABILITY</strong>
+            <span>LIVE* · *live ausgedacht · Refresh rate: wenn jemand „mit scharf?“ fragt</span>
+          </div>
+          <div class="metric-grid">
+            <article class="metric-card">
+              <small>SAUCE THROUGHPUT</small>
+              <strong>∞ ml/s</strong>
+              <span>Autoscaling bis zur Serviette</span>
+            </article>
+            <article class="metric-card">
+              <small>HUNGER LATENCY</small>
+              <strong>-87%</strong>
+              <span>Vom „hm“ bis zum „einmal alles“</span>
+            </article>
+            <article class="metric-card">
+              <small>FLADEN UPTIME</small>
+              <strong>99,9 %</strong>
+              <span>Ausgenommen die Mittagspause</span>
+            </article>
+            <article class="metric-card">
+              <small>CARBONARA? NEIN.</small>
+              <strong>0 Bytes</strong>
+              <span>Salat-Traffic vollständig grün gewaschen</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section class="section problem" id="warum">
         <div class="wrap">
           <div class="section-head reveal">
@@ -1296,6 +1872,41 @@
         </div>
       </section>
 
+      <section class="section copilot">
+        <div class="wrap copilot-grid">
+          <div class="copilot-copy reveal">
+            <span class="eyebrow">Generative Garlic Intelligence</span>
+            <h2>Frag nicht den Chat. Frag den Spieß.</h2>
+            <p>
+              Unser hypothetischer Sauce Copilot übersetzt „irgendwas Geiles“ in einen
+              ganzheitlichen, 360-Grad-Döner-Moment. Powered by Large Language Models und sehr
+              kleinen Zwiebeln.
+            </p>
+            <span class="model-tag">LLM = Lahmacun Language Model</span>
+          </div>
+          <div class="chat-window reveal" aria-label="Statische Demo eines satirischen Döner-Chatbots">
+            <div class="chat-top"><strong>🥙 Sauce Copilot</strong><span>DEMO · nicht verbunden</span></div>
+            <div class="chat-line user">Ich bin neu in Köln. Was ist mein nächster Schritt?</div>
+            <div class="chat-line">
+              <b>SpießGPT:</b> Ich habe 14.000 Geschmackstoken ge-juiced. Empfehlung: Folge dem
+              Knoblauchgeruch. Confidence: emotional.
+            </div>
+            <div class="chat-line user">Kannst du das in Slack posten?</div>
+            <div class="chat-line">
+              <b>SpießGPT:</b> Natürlich. Ich habe einen Channel erstellt: #döner-or-die. Deine
+              Kolleg:innen sind bereits hungrig.
+            </div>
+            <div class="chat-prompt">Schreib deine nächste Heißhunger-Anfrage …</div>
+          </div>
+        </div>
+        <div class="wrap">
+          <p class="satire-note">
+            Kein KI-Modell läuft hier. Das ist eine statische Demo unserer maximal hypothetischen
+            Döner-KI. Sie halluziniert ausschließlich gute Soßen.
+          </p>
+        </div>
+      </section>
+
       <section class="section integrations" id="integrationen">
         <div class="wrap">
           <div class="section-head reveal">
@@ -1317,6 +1928,45 @@
             <strong>Voll transparent:</strong> Die Integrationen sind natürlich Quatsch — aber dein
             Döner-Vergleich ist es nicht. Wir tun nur so, als hätte dein Mittagessen ein eigenes
             Data-Warehouse. 🫡
+          </p>
+        </div>
+      </section>
+
+      <section class="section architecture" id="plattform">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Cloud-native. Kebab-adjacent.</span>
+            <h2>Eine skalierbare Architektur für skalierende Soßen.</h2>
+            <p>
+              Event-driven Hunger. Serverless Spieß. Eine resiliente Microservice-Landschaft, die
+              selbst den dritten Knoblauch-Kick weg-orchestriert.
+            </p>
+          </div>
+          <div class="pipeline">
+            <article class="pipeline-step reveal">
+              <small>01 · INGESTION</small>
+              <strong>Hunger Event Stream</strong>
+              <p>Jedes Magenknurren wird als hochpriorisiertes Event interpretiert.</p>
+            </article>
+            <article class="pipeline-step reveal">
+              <small>02 · ENRICHMENT</small>
+              <strong>Salad-as-a-Service</strong>
+              <p>Tomate, Zwiebel und Rotkohl werden semantisch zusammengeführt.</p>
+            </article>
+            <article class="pipeline-step reveal">
+              <small>03 · INFERENCE</small>
+              <strong>Fladen RAG™</strong>
+              <p>Retrieval-Augmented Garlic sucht die Antwort tief im Soßen-Vektorraum.</p>
+            </article>
+            <article class="pipeline-step reveal">
+              <small>04 · DELIVERY</small>
+              <strong>Spieß-to-Table</strong>
+              <p>Ein appetitlicher API-Response. Mit optionalem Scharf-Header.</p>
+            </article>
+          </div>
+          <p class="architecture-note">
+            Architekturdiagramm aus einem Pitch Deck im Kopf. Keine echte API, keine Backend-Services,
+            keine Soße wurde während der Bereitstellung orchestriert.
           </p>
         </div>
       </section>
@@ -1389,6 +2039,138 @@
               <h3>Auf die Gabel. Äh, Hand.</h3>
               <p>Deinen Favoriten gefunden? Dann ab dafür. Der Rest ist eine Sache zwischen dir und der Soße.</p>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section enterprise">
+        <div class="wrap enterprise-grid">
+          <div class="reveal">
+            <span class="eyebrow">Enterprise-grade Gemüse</span>
+            <h2>Compliance, aber mach's mit Zwiebeln.</h2>
+            <p class="enterprise-copy">
+              Deine Daten bleiben bei dir. Wir speichern sie an einem sicheren Ort: in diesem
+              komplett erfundenen Absatz. Keine Accounts, kein Tracking, keine echten Integrationen.
+            </p>
+            <div class="trust-chips" aria-label="Satirische, nicht echte Compliance-Auszeichnungen">
+              <span>SOC2: Soße Ohne Chaos v2</span>
+              <span>Zero Trust für labbrige Fladen</span>
+              <span>DSGVO: Döner-Schutz-Grundverordnung</span>
+            </div>
+          </div>
+          <div class="testimonial reveal">
+            <blockquote>„Seit dem Dönervergleich ist unser Alignment auf 100 % — alle wollen denselben Laden.“</blockquote>
+            <cite><strong>Gero G., Chief Kebab Officer</strong>Fiktives Testimonial · Schreibt gerade in #döner-strategy</cite>
+          </div>
+        </div>
+      </section>
+
+      <section class="section pricing" id="preise">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Democratizing Döner Access™</span>
+            <h2>Pricing, das dein CFO verdauen kann.</h2>
+            <p>
+              Drei flexible Pläne, null echte Checkout-Flows. Jeder Tarif ist so real wie ein
+              monatliches OKR für extra scharf.
+            </p>
+          </div>
+          <div class="pricing-grid">
+            <article class="price-card reveal">
+              <small>FÜR DEN HUNGRIGEN EINZELNEN</small>
+              <h3>Free-Range</h3>
+              <span class="price">0 €*</span>
+              <p>Die Kernplattform. Ohne Kreditkarte, aber eventuell mit Kleingeld für Ayran.</p>
+              <ul>
+                <li>Unbegrenztes Bauchgefühl</li>
+                <li>Bis zu 3 Soßen gleichzeitig denken</li>
+                <li>Community-getriebener Hunger</li>
+              </ul>
+              <a class="price-cta" href="#vergleichen">Zum Demo-Dashboard ↗</a>
+            </article>
+            <article class="price-card featured reveal">
+              <small>FÜR HIGH-VELOCITY FOODIES</small>
+              <h3>Pro Max Ultra</h3>
+              <span class="price">1 Döner*</span>
+              <p>Mehr Insights pro Biss. All-you-can-eat-Analytics (außer sonntags).</p>
+              <ul>
+                <li>Priorisierter Spieß-Zugriff</li>
+                <li>Advanced Sesam Intelligence</li>
+                <li>Unbegrenzte Executive-Summarys</li>
+              </ul>
+              <a class="price-cta" href="#vergleichen">Jetzt nicht wirklich kaufen ↗</a>
+            </article>
+            <article class="price-card reveal">
+              <small>FÜR GLOBALE KEBAB-KONGLOMERATE</small>
+              <h3>Enterprise</h3>
+              <span class="price">Auf Anfrage</span>
+              <p>Dein eigenes Döner-Ökosystem. Mit dediziertem Ansprechpartner am Spieß.</p>
+              <ul>
+                <li>Private Cloud aus Fladenbrot</li>
+                <li>Custom-Schärfe-SLA</li>
+                <li>Board-ready Soßen-Reports</li>
+              </ul>
+              <a class="price-cta" href="#faq">Frag dein Finance-Team ↗</a>
+            </article>
+          </div>
+          <p class="satire-note">
+            *Alle Preise sind erfunden. Es wird nichts verkauft und nirgendwo eine Zahlung ausgelöst.
+            Bitte dein Döner-Budget in echte Döner investieren.
+          </p>
+        </div>
+      </section>
+
+      <section class="section roadmap">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Unsere Roadmap, kuratiert von der Fantasie</span>
+            <h2>Disrupting den Drehspieß. Quartal für Quartal.</h2>
+            <p>Wir shippen nicht Features. Wir shippen ein Gefühl von „das hätte ein Feature sein können“.</p>
+          </div>
+          <div class="roadmap-grid">
+            <article class="roadmap-card reveal">
+              <small>Q1 · VISION</small>
+              <h3>Predictive Pickle Engine</h3>
+              <p>Tomatenscheiben antizipieren, bevor sie überhaupt aufgeschnitten wurden.</p>
+            </article>
+            <article class="roadmap-card reveal">
+              <small>Q2 · SYNERGY</small>
+              <h3>Metaverse-Mittagspause</h3>
+              <p>Virtuell anstehen. Realistisch enttäuscht sein, wenn der Spieß leer ist.</p>
+            </article>
+            <article class="roadmap-card reveal">
+              <small>Q3 · HYPERGROWTH</small>
+              <h3>Autonomous Sauce Agents</h3>
+              <p>KI-Agenten verhandeln selbstständig den optimalen Knoblauch-zu-Chili-Mix.</p>
+            </article>
+          </div>
+          <p class="satire-note">Keine dieser Initiativen ist geplant. Nicht mal im Backlog. 🫡</p>
+        </div>
+      </section>
+
+      <section class="section faq" id="faq">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Kleingedrucktes, groß gedacht</span>
+            <h2>Häufig gehypte Fragen.</h2>
+          </div>
+          <div class="faq-list reveal">
+            <details>
+              <summary>Ist das wirklich eine KI-Plattform für Döner?</summary>
+              <p>Nein. Die KI, Integrationen, Kennzahlen, Preise, Roadmap und Testimonials sind Satire. Die Website ist eine liebevolle Parodie auf Tech- und SaaS-Marketing.</p>
+            </details>
+            <details>
+              <summary>Kann ich hier echte Döner-Läden vergleichen?</summary>
+              <p>Die Vergleichskarte ist gerade nur eine Konzept-Demo mit ausgedachten Läden und Beispielwerten. Bitte nicht als echte Empfehlung oder Bewertung verstehen.</p>
+            </details>
+            <details>
+              <summary>Wird mein Hunger als Event gespeichert?</summary>
+              <p>Nein. Es gibt hier keine Datenbank, kein Nutzerkonto und keine Hunger-Pipeline. Dein Magen führt seine eigenen Logs.</p>
+            </details>
+            <details>
+              <summary>Was ist „Fladen RAG“?</summary>
+              <p>Ein sehr ernster Name für einen sehr albernen Wortwitz. RAG steht in dieser Demo für Retrieval-Augmented Garlic. 🧄</p>
+            </details>
           </div>
         </div>
       </section>
