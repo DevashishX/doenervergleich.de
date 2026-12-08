@@ -3,49 +3,1440 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dönervergleich</title>
+    <meta
+      name="description"
+      content="Der Dönervergleich für Deutschland. Finde deinen nächsten Lieblingsdöner – mit maximaler Datenliebe und minimalem Hunger."
+    />
+    <meta name="theme-color" content="#10110f" />
+    <title>Dönervergleich — Der nächste Biss ist deiner.</title>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%99%3C/text%3E%3C/svg%3E"
     />
     <style>
       :root {
-        color-scheme: light dark;
+        color-scheme: dark;
+        --ink: #10110f;
+        --panel: #191a17;
+        --panel-soft: #20211d;
+        --paper: #f3f1e9;
+        --muted: #a4a69c;
+        --lime: #d7ff70;
+        --orange: #ff8059;
+        --line: rgb(255 255 255 / 12%);
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --display: var(--sans);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
       }
 
       body {
         margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-        background: linear-gradient(180deg, #ffe8c2, #ffd089);
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
       }
 
-      main {
-        text-align: center;
-        padding: 2rem;
+      a {
+        color: inherit;
+        text-decoration: none;
       }
 
-      img {
-        width: min(55vw, 280px);
-        height: auto;
+      button,
+      input {
+        font: inherit;
       }
 
-      p {
-        margin: 1rem 0 0;
-        font-size: clamp(1.5rem, 5vw, 2.4rem);
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .wrap {
+        width: min(1160px, calc(100% - 48px));
+        margin-inline: auto;
+      }
+
+      .nav-shell {
+        position: sticky;
+        z-index: 20;
+        top: 0;
+        border-bottom: 1px solid rgb(255 255 255 / 8%);
+        background: rgb(16 17 15 / 82%);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav {
+        display: flex;
+        min-height: 72px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--display);
+        font-size: 15px;
         font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 32px;
+        height: 32px;
+        place-items: center;
+        border: 1px solid rgb(215 255 112 / 35%);
+        border-radius: 11px;
+        background: rgb(215 255 112 / 9%);
+        font-size: 17px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 31px;
+        color: #c4c5bc;
+        font-size: 13px;
+      }
+
+      .nav-links a:hover,
+      .text-link:hover {
+        color: var(--lime);
+      }
+
+      .nav-cta,
+      .button {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 0 18px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--lime);
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 700;
+        transition: transform 180ms ease, background 180ms ease;
+      }
+
+      .button:hover,
+      .nav-cta:hover {
+        transform: translateY(-2px);
+        background: #e4ff9d;
+      }
+
+      .button.secondary {
+        border: 1px solid var(--line);
+        background: rgb(255 255 255 / 5%);
+        color: var(--paper);
+      }
+
+      .button.secondary:hover {
+        background: rgb(255 255 255 / 10%);
+      }
+
+      .hero {
+        position: relative;
+        display: grid;
+        min-height: 690px;
+        overflow: hidden;
+        align-items: center;
+        padding: 76px 0 84px;
+        background:
+          radial-gradient(ellipse at 75% 46%, rgb(215 255 112 / 7%), transparent 31%),
+          radial-gradient(ellipse at 91% 100%, rgb(255 128 89 / 8%), transparent 38%),
+          var(--ink);
+      }
+
+      .hero::after {
+        position: absolute;
+        right: -180px;
+        bottom: -450px;
+        width: 770px;
+        height: 770px;
+        border: 1px solid rgb(215 255 112 / 9%);
+        border-radius: 50%;
+        content: "";
+        box-shadow: 0 0 0 72px rgb(215 255 112 / 2%), 0 0 0 144px rgb(215 255 112 / 2%);
+        pointer-events: none;
+      }
+
+      .hero-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1.03fr 0.97fr;
+        align-items: center;
+        gap: 54px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--lime);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.7px;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--lime);
+        box-shadow: 0 0 14px var(--lime);
+        content: "";
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      .hero h1 {
+        max-width: 700px;
+        margin: 22px 0 21px;
+        font-family: var(--display);
+        font-size: clamp(52px, 7.5vw, 94px);
+        font-weight: 600;
+        letter-spacing: -7px;
+        line-height: 0.98;
+      }
+
+      .hero h1 span {
+        color: var(--lime);
+      }
+
+      .hero-copy {
+        max-width: 480px;
+        margin-bottom: 28px;
+        color: #b7b9b0;
+        font-size: 16px;
+        line-height: 1.75;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 11px;
+      }
+
+      .hero-note {
+        margin: 15px 0 0;
+        color: #85877f;
+        font-size: 11px;
+      }
+
+      .hero-visual {
+        position: relative;
+        min-height: 445px;
+        perspective: 900px;
+      }
+
+      .orbit {
+        position: absolute;
+        inset: 40px 15px;
+        border: 1px solid rgb(215 255 112 / 12%);
+        border-radius: 50%;
+        transform: rotate(-20deg);
+      }
+
+      .orbit::before,
+      .orbit::after {
+        position: absolute;
+        inset: 29px -20px;
+        border: 1px solid rgb(215 255 112 / 9%);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .orbit::after {
+        inset: -20px 70px;
+        border-color: rgb(255 128 89 / 12%);
+      }
+
+      .dashboard {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: min(100%, 430px);
+        padding: 18px;
+        border: 1px solid rgb(255 255 255 / 13%);
+        border-radius: 25px;
+        background: linear-gradient(145deg, rgb(38 40 34 / 95%), rgb(23 24 21 / 96%));
+        box-shadow: 0 38px 100px rgb(0 0 0 / 46%), inset 0 1px rgb(255 255 255 / 7%);
+        transform: translate(-50%, -50%) rotateY(-7deg) rotateX(3deg);
+        animation: hover-card 7s ease-in-out infinite;
+      }
+
+      .dash-top,
+      .dash-heading,
+      .dash-row,
+      .dash-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .dash-top {
+        margin-bottom: 23px;
+        color: #92958b;
+        font-size: 10px;
+      }
+
+      .live-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 9px;
+        border: 1px solid rgb(215 255 112 / 20%);
+        border-radius: 99px;
+        color: var(--lime);
+      }
+
+      .live-pill::before {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--lime);
+        content: "";
+      }
+
+      .dash-heading {
+        margin-bottom: 18px;
+      }
+
+      .dash-heading strong {
+        font-family: var(--display);
+        font-size: 17px;
+      }
+
+      .dash-heading span {
+        color: #8d9085;
+        font-size: 11px;
+      }
+
+      .dash-row {
+        gap: 12px;
+        margin-top: 9px;
+        padding: 12px;
+        border: 1px solid rgb(255 255 255 / 7%);
+        border-radius: 14px;
+        background: rgb(255 255 255 / 3%);
+      }
+
+      .place-icon {
+        display: grid;
+        width: 37px;
+        height: 37px;
+        flex: 0 0 37px;
+        place-items: center;
+        border-radius: 12px;
+        background: #323328;
+        font-size: 19px;
+      }
+
+      .place-info {
+        flex: 1;
+      }
+
+      .place-info strong,
+      .place-info small {
+        display: block;
+      }
+
+      .place-info strong {
+        font-size: 12px;
+      }
+
+      .place-info small {
+        margin-top: 4px;
+        color: #92948c;
+        font-size: 10px;
+      }
+
+      .place-score {
+        color: var(--lime);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .dash-footer {
+        margin-top: 15px;
+        padding: 11px 3px 1px;
+        color: #8b8d84;
+        font-size: 10px;
+      }
+
+      .dash-footer strong {
+        color: var(--paper);
+        font-size: 12px;
+      }
+
+      .float-chip {
+        position: absolute;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 11px 14px;
+        border: 1px solid rgb(255 255 255 / 13%);
+        border-radius: 14px;
+        background: #24251f;
+        box-shadow: 0 14px 35px rgb(0 0 0 / 30%);
+        font-size: 11px;
+      }
+
+      .float-chip.one {
+        top: 60px;
+        right: -6px;
+        transform: rotate(4deg);
+      }
+
+      .float-chip.two {
+        bottom: 49px;
+        left: -9px;
+        transform: rotate(-4deg);
+      }
+
+      .float-chip span:first-child {
+        font-size: 17px;
+      }
+
+      .float-chip small {
+        display: block;
+        margin-top: 2px;
+        color: #999b91;
+        font-size: 9px;
+      }
+
+      .ticker {
+        overflow: hidden;
+        border-block: 1px solid var(--line);
+        background: #171814;
+      }
+
+      .ticker-track {
+        display: flex;
+        width: max-content;
+        align-items: center;
+        gap: 29px;
+        padding: 16px 0;
+        animation: ticker 34s linear infinite;
+      }
+
+      .ticker-track span {
+        color: #c7c9bf;
+        font-family: var(--display);
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .ticker-track .dot {
+        color: var(--lime);
+      }
+
+      .section {
+        padding: 112px 0;
+      }
+
+      .section-head {
+        max-width: 660px;
+        margin-bottom: 48px;
+      }
+
+      .section h2 {
+        margin: 16px 0 15px;
+        font-family: var(--display);
+        font-size: clamp(37px, 5.3vw, 63px);
+        font-weight: 500;
+        letter-spacing: -3.8px;
+        line-height: 1.04;
+      }
+
+      .section-head p,
+      .feature-card p,
+      .city-copy {
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.75;
+      }
+
+      .section-head p {
+        max-width: 500px;
+        margin-bottom: 0;
+      }
+
+      .problem {
+        background: var(--paper);
+        color: var(--ink);
+      }
+
+      .problem .eyebrow {
+        color: #69743e;
+      }
+
+      .problem .eyebrow::before {
+        background: #87a73b;
+        box-shadow: 0 0 13px rgb(135 167 59 / 50%);
+      }
+
+      .problem .section-head p,
+      .problem .feature-card p {
+        color: #696b62;
+      }
+
+      .problem-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+      }
+
+      .feature-card {
+        min-height: 228px;
+        padding: 26px;
+        border: 1px solid rgb(16 17 15 / 9%);
+        border-radius: 21px;
+        background: #e9e7dc;
+      }
+
+      .feature-card .emoji {
+        display: block;
+        margin-bottom: 30px;
+        font-size: 26px;
+      }
+
+      .feature-card h3 {
+        margin: 0 0 9px;
+        font-family: var(--display);
+        font-size: 19px;
+        letter-spacing: -0.7px;
+      }
+
+      .feature-card p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.65;
+      }
+
+      .integrations {
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 50% 12%, rgb(215 255 112 / 8%), transparent 35%),
+          #141512;
+      }
+
+      .integrations .section-head {
+        margin-inline: auto;
+        text-align: center;
+      }
+
+      .integrations .section-head p {
+        margin-inline: auto;
+      }
+
+      .integration-board {
+        position: relative;
+        display: grid;
+        max-width: 840px;
+        min-height: 306px;
+        margin: 0 auto;
+        place-items: center;
+      }
+
+      .integration-ring {
+        position: absolute;
+        width: min(520px, 75vw);
+        aspect-ratio: 1;
+        border: 1px solid rgb(255 255 255 / 10%);
+        border-radius: 50%;
+      }
+
+      .integration-ring::before,
+      .integration-ring::after {
+        position: absolute;
+        inset: 37px;
+        border: 1px dashed rgb(215 255 112 / 17%);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .integration-ring::after {
+        inset: 85px;
+        border-style: solid;
+        border-color: rgb(255 255 255 / 8%);
+      }
+
+      .integration-core {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        width: 120px;
+        height: 120px;
+        place-items: center;
+        border: 1px solid rgb(215 255 112 / 35%);
+        border-radius: 34px;
+        background: linear-gradient(145deg, #30342a, #1d201a);
+        box-shadow: 0 0 55px rgb(215 255 112 / 11%), 0 20px 60px rgb(0 0 0 / 40%);
+        font-size: 48px;
+        transform: rotate(-6deg);
+      }
+
+      .integration-core::after {
+        position: absolute;
+        right: -12px;
+        bottom: -12px;
+        width: 33px;
+        height: 33px;
+        border: 3px solid #141512;
+        border-radius: 50%;
+        background: var(--lime);
+        color: var(--ink);
+        content: "✦";
+        display: grid;
+        font-size: 17px;
+        place-items: center;
+        transform: rotate(6deg);
+      }
+
+      .integration-node {
+        position: absolute;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 14px;
+        border: 1px solid rgb(255 255 255 / 12%);
+        border-radius: 13px;
+        background: #20211d;
+        box-shadow: 0 12px 30px rgb(0 0 0 / 25%);
+        color: #e8e9e1;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .integration-node span {
+        font-size: 17px;
+      }
+
+      .node-a {
+        top: 25px;
+        left: calc(50% - 240px);
+      }
+
+      .node-b {
+        top: 38px;
+        right: calc(50% - 250px);
+      }
+
+      .node-c {
+        top: 145px;
+        left: calc(50% - 390px);
+      }
+
+      .node-d {
+        top: 153px;
+        right: calc(50% - 395px);
+      }
+
+      .node-e {
+        bottom: 16px;
+        left: calc(50% - 226px);
+      }
+
+      .node-f {
+        right: calc(50% - 230px);
+        bottom: 22px;
+      }
+
+      .satire-note {
+        max-width: 470px;
+        margin: 28px auto 0;
+        color: #8e9086;
+        font-size: 11px;
+        line-height: 1.7;
+        text-align: center;
+      }
+
+      .satire-note strong {
+        color: var(--lime);
+      }
+
+      .compare {
+        overflow: hidden;
+        background: #1b1c18;
+      }
+
+      .compare-grid {
+        display: grid;
+        grid-template-columns: 0.82fr 1.18fr;
+        align-items: center;
+        gap: 56px;
+      }
+
+      .compare-copy h2 {
+        margin: 15px 0;
+        font-family: var(--display);
+        font-size: clamp(40px, 5.2vw, 62px);
+        font-weight: 500;
+        letter-spacing: -3.7px;
+        line-height: 1.02;
+      }
+
+      .compare-copy p {
+        max-width: 410px;
+        margin-bottom: 24px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.75;
+      }
+
+      .city-select {
+        display: flex;
+        max-width: 305px;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 13px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #22231f;
+      }
+
+      .city-select label {
+        color: #9c9e94;
+        font-size: 12px;
+      }
+
+      .city-select select {
+        width: 100%;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: var(--paper);
+        font-size: 12px;
+      }
+
+      .city-select option {
+        background: #22231f;
+      }
+
+      .compare-card {
+        padding: 19px;
+        border: 1px solid rgb(255 255 255 / 11%);
+        border-radius: 23px;
+        background: linear-gradient(150deg, #252620, #1b1c18);
+        box-shadow: 0 25px 70px rgb(0 0 0 / 20%);
+      }
+
+      .compare-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 3px 2px 15px;
+      }
+
+      .compare-card-top strong {
+        font-family: var(--display);
+        font-size: 14px;
+      }
+
+      .demo-tag {
+        padding: 6px 8px;
+        border: 1px solid rgb(255 128 89 / 28%);
+        border-radius: 99px;
+        color: #ff9a79;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+      }
+
+      .compare-entry {
+        display: grid;
+        grid-template-columns: 42px 1fr auto;
+        align-items: center;
+        gap: 11px;
+        padding: 13px 10px;
+        border-top: 1px solid rgb(255 255 255 / 7%);
+      }
+
+      .entry-emoji {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        border-radius: 13px;
+        background: #303128;
+        font-size: 20px;
+      }
+
+      .entry-main strong,
+      .entry-main small {
+        display: block;
+      }
+
+      .entry-main strong {
+        font-size: 12px;
+      }
+
+      .entry-main small {
+        margin-top: 5px;
+        color: #999b91;
+        font-size: 10px;
+      }
+
+      .entry-metric {
+        text-align: right;
+      }
+
+      .entry-metric strong {
+        display: block;
+        color: var(--lime);
+        font-family: var(--display);
+        font-size: 14px;
+      }
+
+      .entry-metric small {
+        display: block;
+        margin-top: 3px;
+        color: #999b91;
+        font-size: 9px;
+      }
+
+      .demo-disclaimer {
+        margin: 13px 2px 0;
+        color: #85877e;
+        font-size: 10px;
+        line-height: 1.6;
+      }
+
+      .how {
+        background: var(--ink);
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-top: 50px;
+      }
+
+      .step {
+        padding-top: 19px;
+        border-top: 1px solid var(--line);
+      }
+
+      .step-no {
+        color: var(--lime);
+        font-family: var(--display);
+        font-size: 12px;
+      }
+
+      .step h3 {
+        margin: 24px 0 9px;
+        font-family: var(--display);
+        font-size: 20px;
+        letter-spacing: -0.6px;
+      }
+
+      .step p {
+        max-width: 300px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .manifesto {
+        padding: 99px 0;
+        background: var(--lime);
+        color: var(--ink);
+        text-align: center;
+      }
+
+      .manifesto p {
+        max-width: 840px;
+        margin: 0 auto 28px;
+        font-family: var(--display);
+        font-size: clamp(34px, 6vw, 68px);
+        font-weight: 600;
+        letter-spacing: -4px;
+        line-height: 1.04;
+      }
+
+      .manifesto .button {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .manifesto .button:hover {
+        background: #303128;
+      }
+
+      footer {
+        padding: 26px 0;
+        background: var(--ink);
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        color: #888a81;
+        font-size: 11px;
+      }
+
+      .footer-inner .brand {
+        color: var(--paper);
+        font-size: 12px;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @keyframes hover-card {
+        0%,
+        100% {
+          transform: translate(-50%, -50%) rotateY(-7deg) rotateX(3deg) translateY(0);
+        }
+        50% {
+          transform: translate(-50%, -50%) rotateY(-4deg) rotateX(1deg) translateY(-8px);
+        }
+      }
+
+      @keyframes ticker {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 5px;
+        }
+
+        .hero {
+          padding-top: 76px;
+        }
+
+        .hero-copy {
+          max-width: 600px;
+        }
+
+        .hero-visual {
+          width: min(100%, 590px);
+          min-height: 430px;
+          margin: 0 auto;
+        }
+
+        .compare-grid {
+          grid-template-columns: 1fr;
+          gap: 37px;
+        }
+
+        .compare-copy p {
+          max-width: 600px;
+        }
+
+        .compare-card {
+          max-width: 680px;
+        }
+
+        .node-c {
+          left: calc(50% - 325px);
+        }
+
+        .node-d {
+          right: calc(50% - 330px);
+        }
+      }
+
+      @media (max-width: 620px) {
+        .wrap {
+          width: min(100% - 34px, 500px);
+        }
+
+        .nav {
+          min-height: 64px;
+        }
+
+        .nav-links {
+          gap: 0;
+        }
+
+        .nav-links a:not(.nav-cta) {
+          display: none;
+        }
+
+        .nav-cta {
+          min-height: 38px;
+          padding-inline: 14px;
+          font-size: 11px;
+        }
+
+        .hero {
+          min-height: auto;
+          padding: 70px 0 38px;
+        }
+
+        .hero h1 {
+          font-size: clamp(51px, 14vw, 76px);
+          letter-spacing: -4.5px;
+        }
+
+        .hero-copy {
+          font-size: 14px;
+        }
+
+        .hero-visual {
+          min-height: 365px;
+          margin-top: 8px;
+        }
+
+        .dashboard {
+          width: calc(100% - 14px);
+          padding: 14px;
+          border-radius: 21px;
+        }
+
+        .float-chip.one {
+          top: 13px;
+          right: -1px;
+        }
+
+        .float-chip.two {
+          bottom: 13px;
+          left: -1px;
+        }
+
+        .section {
+          padding: 78px 0;
+        }
+
+        .section h2,
+        .compare-copy h2 {
+          letter-spacing: -2.7px;
+        }
+
+        .section-head {
+          margin-bottom: 32px;
+        }
+
+        .problem-grid,
+        .steps {
+          grid-template-columns: 1fr;
+          gap: 11px;
+        }
+
+        .feature-card {
+          min-height: auto;
+          padding: 22px;
+        }
+
+        .feature-card .emoji {
+          margin-bottom: 20px;
+        }
+
+        .integration-board {
+          min-height: 340px;
+          transform: scale(0.84);
+          margin: -20px -35px;
+        }
+
+        .integration-ring {
+          width: 330px;
+        }
+
+        .integration-ring::before {
+          inset: 26px;
+        }
+
+        .integration-ring::after {
+          inset: 62px;
+        }
+
+        .integration-core {
+          width: 92px;
+          height: 92px;
+          border-radius: 27px;
+          font-size: 38px;
+        }
+
+        .integration-node {
+          gap: 6px;
+          padding: 8px 10px;
+          font-size: 10px;
+        }
+
+        .node-a {
+          top: 13px;
+          left: calc(50% - 150px);
+        }
+
+        .node-b {
+          top: 13px;
+          right: calc(50% - 150px);
+        }
+
+        .node-c {
+          top: 127px;
+          left: calc(50% - 220px);
+        }
+
+        .node-d {
+          top: 127px;
+          right: calc(50% - 220px);
+        }
+
+        .node-e {
+          bottom: 20px;
+          left: calc(50% - 145px);
+        }
+
+        .node-f {
+          right: calc(50% - 145px);
+          bottom: 20px;
+        }
+
+        .compare-entry {
+          grid-template-columns: 38px 1fr auto;
+          gap: 8px;
+          padding-inline: 4px;
+        }
+
+        .entry-emoji {
+          width: 36px;
+          height: 36px;
+        }
+
+        .entry-main strong {
+          font-size: 11px;
+        }
+
+        .entry-metric strong {
+          font-size: 12px;
+        }
+
+        .manifesto {
+          padding: 78px 0;
+        }
+
+        .manifesto p {
+          letter-spacing: -2.5px;
+        }
+
+        .footer-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
       }
     </style>
   </head>
   <body>
+    <header class="nav-shell">
+      <nav class="nav wrap" aria-label="Hauptnavigation">
+        <a class="brand" href="#" aria-label="Dönervergleich Startseite">
+          <span class="brand-mark" aria-hidden="true">🥙</span>
+          <span>Dönervergleich</span>
+        </a>
+        <div class="nav-links">
+          <a href="#warum">Warum wir</a>
+          <a href="#integrationen">Integrationen</a>
+          <a class="nav-cta" href="#vergleichen">Döner finden <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </header>
+
     <main>
-      <img
-        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ctext y='.9em' font-size='105'%3E%F0%9F%A5%99%3C/text%3E%3C/svg%3E"
-        alt="Ein Bild von einem deutschen Döner Kebab"
-      />
-      <p>Bock auf 'nen Döner?</p>
+      <section class="hero">
+        <div class="hero-grid wrap">
+          <div class="hero-content">
+            <span class="eyebrow">Deutschlands Döner. Endlich datengetrieben.</span>
+            <h1>Döner?<br /><span>Wir so:</span><br />Gefunden.</h1>
+            <p class="hero-copy">
+              Müde vom endlosen Döner-Vergleichen? Neu in der Stadt und dein Kompass zeigt nur
+              Richtung Hunger? Wir bringen Ordnung ins Fladenbrot.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="#vergleichen">Deinen Döner finden <span aria-hidden="true">↗</span></a>
+              <a class="button secondary" href="#warum">Wie das schmeckt <span aria-hidden="true">↓</span></a>
+            </div>
+            <p class="hero-note">Weniger „Wo gehen wir hin?“ Mehr „Gönn dir.“</p>
+          </div>
+
+          <div class="hero-visual" aria-label="Vorschau der Dönervergleich-App">
+            <div class="orbit" aria-hidden="true"></div>
+            <div class="float-chip one">
+              <span aria-hidden="true">📍</span>
+              <span>Dein Viertel<small>Berlin & überall</small></span>
+            </div>
+            <div class="dashboard">
+              <div class="dash-top">
+                <span>DOENER_INTELLIGENCE™</span>
+                <span class="live-pill">HUNGRIG-MODUS</span>
+              </div>
+              <div class="dash-heading">
+                <strong>Dein nächster Biss</strong>
+                <span>3 Treffer in deiner Nähe</span>
+              </div>
+              <div class="dash-row">
+                <span class="place-icon" aria-hidden="true">🥙</span>
+                <span class="place-info"><strong>Der Fladen-Futurologe</strong><small>Berlin · 4 min entfernt</small></span>
+                <span class="place-score">9,2</span>
+              </div>
+              <div class="dash-row">
+                <span class="place-icon" aria-hidden="true">🔥</span>
+                <span class="place-info"><strong>Soßen-Singularität</strong><small>Berlin · 7 min entfernt</small></span>
+                <span class="place-score">8,9</span>
+              </div>
+              <div class="dash-row">
+                <span class="place-icon" aria-hidden="true">🧅</span>
+                <span class="place-info"><strong>Rotation &amp; Rucola</strong><small>Berlin · 9 min entfernt</small></span>
+                <span class="place-score">8,7</span>
+              </div>
+              <div class="dash-footer"><span>FLADEN-INDEX</span><strong>stabil knusprig ✨</strong></div>
+            </div>
+            <div class="float-chip two">
+              <span aria-hidden="true">✨</span>
+              <span>Geschmack. Nicht Bauchgefühl.<small>Na gut, auch Bauchgefühl.</small></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ticker" aria-label="Dönervergleich in Stichworten">
+        <div class="ticker-track" aria-hidden="true">
+          <span>WENIGER SUCHEN <span class="dot">✳</span> MEHR SOSSE</span>
+          <span>DEIN HUNGER. DEINE DATEN. <span class="dot">✳</span></span>
+          <span>VON KIEL BIS KONSTANZ <span class="dot">✳</span></span>
+          <span>FLADEN MIT PLAN <span class="dot">✳</span></span>
+          <span>WENIGER SUCHEN <span class="dot">✳</span> MEHR SOSSE</span>
+          <span>DEIN HUNGER. DEINE DATEN. <span class="dot">✳</span></span>
+          <span>VON KIEL BIS KONSTANZ <span class="dot">✳</span></span>
+          <span>FLADEN MIT PLAN <span class="dot">✳</span></span>
+        </div>
+      </div>
+
+      <section class="section problem" id="warum">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Das Problem ist real. Der Hunger auch.</span>
+            <h2>Dein Gruppenchat hat 47 Meinungen. Und null Abendessen.</h2>
+            <p>
+              Schluss mit „Der da vorne sieht ganz gut aus“. Hier kommt die nächste Generation
+              der Döner-Entscheidungsfindung. Mit weniger Drama. Und mehr Knoblauch.
+            </p>
+          </div>
+          <div class="problem-grid">
+            <article class="feature-card reveal">
+              <span class="emoji" aria-hidden="true">🧭</span>
+              <h3>Neu in der Stadt?</h3>
+              <p>Wir lotsen dich durch unbekannte Straßen direkt zu deinem neuen Stamm-Drehspieß.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="emoji" aria-hidden="true">⚖️</span>
+              <h3>Zu viele Optionen?</h3>
+              <p>Preis, Nähe, Bewertungen: Bring deine Kriterien mit. Wir bringen den Überblick.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="emoji" aria-hidden="true">⏱️</span>
+              <h3>Zu wenig Zeit?</h3>
+              <p>Dein Magen wartet nicht auf eine Marktanalyse. Finden, vergleichen, losziehen.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section integrations" id="integrationen">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Jetzt mit 100 % mehr Buzzword</span>
+            <h2>Dein Döner. Nahtlos in deinen Tech-Stack integriert.</h2>
+            <p>Weil gute Soße erst mit einem Enterprise-Grade-Workflow wirklich skaliert.</p>
+          </div>
+          <div class="integration-board reveal" aria-label="Satirische Vorschau möglicher Döner-Integrationen">
+            <div class="integration-ring" aria-hidden="true"></div>
+            <div class="integration-core" aria-hidden="true">🥙</div>
+            <div class="integration-node node-a"><span aria-hidden="true">📊</span> Grafana</div>
+            <div class="integration-node node-b"><span aria-hidden="true">💬</span> Slack</div>
+            <div class="integration-node node-c"><span aria-hidden="true">📋</span> Asana</div>
+            <div class="integration-node node-d"><span aria-hidden="true">🧠</span> Notion</div>
+            <div class="integration-node node-e"><span aria-hidden="true">☁️</span> SAP Cloud</div>
+            <div class="integration-node node-f"><span aria-hidden="true">🚀</span> Hyperdrive</div>
+          </div>
+          <p class="satire-note">
+            <strong>Voll transparent:</strong> Die Integrationen sind natürlich Quatsch — aber dein
+            Döner-Vergleich ist es nicht. Wir tun nur so, als hätte dein Mittagessen ein eigenes
+            Data-Warehouse. 🫡
+          </p>
+        </div>
+      </section>
+
+      <section class="section compare" id="vergleichen">
+        <div class="wrap compare-grid">
+          <div class="compare-copy reveal">
+            <span class="eyebrow">Der Fladen-Finder 3000™</span>
+            <h2>Weniger scrollen. Mehr beißen.</h2>
+            <p>
+              Sag uns, wo dein Hunger wohnt. Wir zeigen dir, worauf es ankommt — vom Preis bis zur
+              Nähe. Du entscheidest, was heute in dein Brot kommt.
+            </p>
+            <div class="city-select">
+              <label for="city">Deine Stadt</label>
+              <select id="city" name="city">
+                <option value="Berlin">Berlin</option>
+                <option value="Hamburg">Hamburg</option>
+                <option value="München">München</option>
+              </select>
+            </div>
+          </div>
+          <div class="compare-card reveal">
+            <div class="compare-card-top">
+              <strong>🥙 Döner in <span id="city-name">Berlin</span></strong>
+              <span class="demo-tag">Konzept-Demo</span>
+            </div>
+            <div class="compare-entry">
+              <span class="entry-emoji" aria-hidden="true">🌯</span>
+              <span class="entry-main"><strong>Der Fladen-Futurologe</strong><small>4 min zu Fuß · Knusper-Index hoch</small></span>
+              <span class="entry-metric"><strong>€€</strong><small>Preisniveau</small></span>
+            </div>
+            <div class="compare-entry">
+              <span class="entry-emoji" aria-hidden="true">🔥</span>
+              <span class="entry-main"><strong>Soßen-Singularität</strong><small>7 min zu Fuß · Soße mit Zukunft</small></span>
+              <span class="entry-metric"><strong>€</strong><small>Preisniveau</small></span>
+            </div>
+            <div class="compare-entry">
+              <span class="entry-emoji" aria-hidden="true">🥬</span>
+              <span class="entry-main"><strong>Rotation &amp; Rucola</strong><small>9 min zu Fuß · Salat im Orbit</small></span>
+              <span class="entry-metric"><strong>€€</strong><small>Preisniveau</small></span>
+            </div>
+            <p class="demo-disclaimer">
+              Das sind ausgedachte Beispiel-Einträge für die Vorschau, keine echten Restaurants oder
+              Bewertungen. Die Stadt-Auswahl ist hier ebenfalls nur eine UI-Demo.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section how">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Drei Schritte. Kein Master-Abschluss nötig.</span>
+            <h2>Von „Hunger“ zu „Mmmh“.</h2>
+          </div>
+          <div class="steps">
+            <article class="step reveal">
+              <span class="step-no">01 / STANDORT</span>
+              <h3>Wo knurrt's?</h3>
+              <p>Stadt oder Viertel auswählen. Dein Standort bleibt da, wo er hingehört: bei dir.</p>
+            </article>
+            <article class="step reveal">
+              <span class="step-no">02 / VERGLEICH</span>
+              <h3>Was zählt heute?</h3>
+              <p>Preis, Entfernung, Bewertungen — sortier nach deinem Hunger, nicht nach unserem Ego.</p>
+            </article>
+            <article class="step reveal">
+              <span class="step-no">03 / GENUSS</span>
+              <h3>Auf die Gabel. Äh, Hand.</h3>
+              <p>Deinen Favoriten gefunden? Dann ab dafür. Der Rest ist eine Sache zwischen dir und der Soße.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="manifesto">
+        <div class="wrap reveal">
+          <p>Die Zukunft ist jetzt. Und sie schmeckt nach Knoblauchsoße.</p>
+          <a class="button" href="#vergleichen">Okay, Döner-Zeit <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
     </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <a class="brand" href="#"><span aria-hidden="true">🥙</span> Dönervergleich</a>
+        <span>Mit Hunger gebaut. Für Deutschland gedacht. 🇩🇪</span>
+        <span>© Dönervergleich · Mehr Biss, weniger Buzzwords.</span>
+      </div>
+    </footer>
+
+    <script>
+      const citySelect = document.querySelector("#city");
+      const cityName = document.querySelector("#city-name");
+
+      citySelect.addEventListener("change", () => {
+        cityName.textContent = citySelect.value;
+      });
+
+      const revealItems = document.querySelectorAll(".reveal");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        revealItems.forEach((item) => item.classList.add("visible"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries, currentObserver) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                currentObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14 },
+        );
+
+        revealItems.forEach((item) => observer.observe(item));
+      }
+    </script>
   </body>
 </html>
